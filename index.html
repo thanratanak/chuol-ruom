@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Chuol Ruom</title>
+    <link rel="icon" href="assets/images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="Dashboard">
+    <main>
+        <div class="heading">
+            <div><h1>Dashboard</h1><p id="todayText"></p></div>
+            <a class="button" href="pages/events.html?new=1"><img class="icon" src="assets/icons/plus.png" alt=""> Create event</a>
+        </div>
+        <div class="totals" id="totals"></div>
+
+        <div class="columns">
+            <section>
+                <div class="heading">
+                    <h2 id="monthName"></h2>
+                    <div>
+                        <button class="icon-button" onclick="changeMonth(-1)" title="Previous month"><img class="icon" src="assets/icons/left.png" alt=""></button>
+                        <button class="icon-button" onclick="changeMonth(1)" title="Next month"><img class="icon" src="assets/icons/right.png" alt=""></button>
+                    </div>
+                </div>
+                <div class="calendar week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                <div class="calendar" id="days"></div>
+            </section>
+            <section class="panel"><h2>Next event</h2><div id="nextEvent"></div></section>
+        </div>
+
+        <div class="columns equal">
+            <section><h2>Latest registrations</h2><ul class="list" id="latest"></ul></section>
+            <section><h2>Attendance at past events</h2><ul class="list" id="attendance"></ul></section>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/page-dashboard.js"></script>
+</body>
+</html>
