@@ -1,18 +1,21 @@
 /* page-events.js - the event list, and the form to create or edit an event. */
 
 const form = byId("eventForm");
-let editedId = null; // null means we are creating a new event
+let editedId = null; // the event we are editing, or null for a new event
 
+// Search, filter and sort: returns only the events the user wants to see.
 function getVisibleEvents() {
     const words = byId("search").value.trim().toLowerCase();
     const category = byId("category").value;
     const show = byId("show").value;
 
+    // An event must pass all three checks.
     const found = events.filter(function (event) {
         const status = getStatus(event);
-        return (event.title + event.venue).toLowerCase().includes(words)
-            && (!category || event.category === category)
-            && (show === "All" || show === status || (show === "Upcoming" && status !== "Past"));
+        const wordsMatch = (event.title + event.venue).toLowerCase().includes(words);
+        const categoryMatch = category === "" || event.category === category;
+        const statusMatch = show === "All" || show === status || (show === "Upcoming" && status !== "Past");
+        return wordsMatch && categoryMatch && statusMatch;
     });
 
     if (byId("sort").value === "title") return found.sort((a, b) => a.title.localeCompare(b.title));
@@ -20,6 +23,7 @@ function getVisibleEvents() {
     return sortByDate(found);
 }
 
+// Makes one row for each event. map changes every event into HTML.
 function drawEvents() {
     const visible = getVisibleEvents();
     byId("count").textContent = plural(visible.length, "event");
@@ -43,6 +47,7 @@ function drawEvents() {
     }).join("") || `<li class="empty">No events found. Change the filters, or create an event.</li>`;
 }
 
+// Opens the form. With an id it edits that event, without an id it creates a new one.
 function openForm(id = null) {
     editedId = id;
     fillForm(form, id ? findEvent(id) : {});
@@ -50,6 +55,7 @@ function openForm(id = null) {
     byId("eventDialog").showModal();
 }
 
+// Asks first, then deletes the event.
 function removeEvent(id) {
     const count = studentsOf(id).length;
     askToConfirm(`Delete "${findEvent(id).title}"?`, `This also deletes ${plural(count, "registration")}. It cannot be undone.`, "Delete event", function () {
@@ -58,20 +64,25 @@ function removeEvent(id) {
     });
 }
 
+// When the user presses "Save event".
 form.addEventListener("submit", function (submit) {
-    submit.preventDefault();
+    submit.preventDefault(); // stop the browser from reloading the page
     const data = readForm(form);
     if (!isValid(form, checkEvent(data, findEvent(editedId)), "Event not saved")) return;
 
     byId("eventDialog").close();
-    if (editedId ? updateEvent(editedId, data) : createEvent(data)) showMessage("Event saved.");
+    const saved = editedId ? updateEvent(editedId, data) : createEvent(data);
+    if (saved) showMessage("Event saved.");
     drawEvents();
 });
 
+// Start: put the categories in the filter and in the form.
 CATEGORIES.forEach(function (name) {
     byId("category").add(new Option(name));
     form.elements.category.add(new Option(name));
 });
+
+// Draw the list again each time the user types or chooses a filter.
 byId("filters").addEventListener("input", drawEvents);
 drawEvents();
 
@@ -79,4 +90,4 @@ drawEvents();
 const address = new URLSearchParams(location.search);
 if (address.has("new")) openForm();
 if (findEvent(address.get("edit"))) openForm(address.get("edit"));
-if (location.search) history.replaceState(null, "", "events.html");
+if (location.search) history.replaceState(null, "", "events.html"); // so a refresh does not open the form again

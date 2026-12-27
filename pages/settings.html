@@ -10,6 +10,8 @@
 <body data-page="Settings">
     <main>
         <h1>Settings</h1>
+
+        <!-- Organiser name -->
         <section class="setting">
             <h2>Organiser</h2>
             <p>This name is printed on every attendance sheet.</p>
@@ -18,6 +20,8 @@
                 <button class="button">Save name</button>
             </form>
         </section>
+
+        <!-- Sample data and delete -->
         <section class="setting">
             <h2>Records</h2>
             <p>Records are kept in this browser only.</p>
@@ -28,6 +32,7 @@
         </section>
     </main>
 
+    <!-- The order matters: each file uses the files above it. The menu is made in app.js. -->
     <script src="../js/app.js"></script>
     <script src="../js/data.js"></script>
     <script src="../js/validation.js"></script>

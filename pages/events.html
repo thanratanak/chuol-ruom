@@ -13,6 +13,8 @@
             <h1>Events</h1>
             <button class="button" onclick="openForm()"><img class="icon" src="../assets/icons/plus.png" alt=""> Create event</button>
         </div>
+
+        <!-- Search, filter and sort -->
         <div class="filters" id="filters">
             <input type="search" id="search" placeholder="Search title or venue" aria-label="Search">
             <select id="show" aria-label="Show">
@@ -30,10 +32,13 @@
                 <option value="seats">Most seats left</option>
             </select>
         </div>
+
+        <!-- The list. JavaScript puts the events here. -->
         <p id="count"></p>
         <ul id="eventList"></ul>
     </main>
 
+    <!-- The popup form to create or edit an event. novalidate: we use our own checks (validation.js). -->
     <dialog id="eventDialog">
         <h2 id="formTitle"></h2>
         <form id="eventForm" class="fields" novalidate>
@@ -52,6 +57,7 @@
         </form>
     </dialog>
 
+    <!-- The order matters: each file uses the files above it. The menu is made in app.js. -->
     <script src="../js/app.js"></script>
     <script src="../js/data.js"></script>
     <script src="../js/validation.js"></script>
