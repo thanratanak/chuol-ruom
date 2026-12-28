@@ -187,7 +187,7 @@ function capacityBar(event) {
 // The status and the category of an event.
 function eventLabels(event) {
     const status = getStatus(event);
-    return `<span class="status ${status}">${status}</span> <span class="category ${event.category}">${event.category}</span>`;
+    return `<span class="status ${status}">${status}</span> <span class="category">${event.category}</span>`;
 }
 
 loadData(); // start

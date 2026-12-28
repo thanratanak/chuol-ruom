@@ -35,7 +35,7 @@ function drawCalendar() {
         const list = events.filter(event => event.eventDate === date);
         html += `
             <div class="day ${date === today() ? "today" : ""}"><span>${day}</span>
-                ${list.map(event => `<div class="${event.category}">${linkTo(event)}</div>`).join("")}
+                ${list.map(event => linkTo(event)).join("")}
             </div>`;
     }
     byId("monthName").textContent = month.toLocaleDateString("en-GB", { month: "long", year: "numeric" });

@@ -8,21 +8,26 @@
 @font-face { font-family: "Kantumruy Pro"; src: url("../assets/fonts/kantumruy-pro-khmer.woff2"); font-weight: 100 700; unicode-range: U+1780-17FF; }
 /* Our colours. Change a colour here and it changes everywhere. */
 :root {
-    --plum: #4a1d3f; --dark: #351129; --gold: #f2b134; --rose: #b3245a; --red: #b3261e; --green: #1d5c35;
-    --grey: #6d606a; --line: #ddd5db; --tint: #f7f3f6;
+    --navy: #16294d;  /* menu, buttons, links */
+    --dark: #0d1a33;  /* a button when the mouse is on it */
+    --blue: #3f78c9;  /* small details: bars and lines */
+    --light: #e9eff8; /* light boxes and labels */
+    --grey: #5b6578;  /* small text */
+    --line: #d6dde8;  /* thin lines */
+    --red: #b3261e;   /* only for errors and deleting */
 }
 * { box-sizing: border-box; margin: 0; }
 /* The space on the left is for the menu. */
-body { padding-left: 240px; color: #2a1d27; font: 16px/1.5 "Kantumruy Pro", "Segoe UI", sans-serif; }
+body { padding-left: 240px; color: #1b2433; font: 16px/1.5 "Kantumruy Pro", "Segoe UI", sans-serif; }
 main { max-width: 1180px; margin: 0 auto; padding: 36px 24px 72px; }
 h1 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 h2 { font-size: 20px; font-weight: 600; }
 ul { padding: 0; list-style: none; }
-a { color: var(--rose); }
+a { color: var(--navy); }
 small, #count, .heading p, .setting p { color: var(--grey); }
 small { font-size: 14px; }
-/* The yellow line around a field or button when using the keyboard. */
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* The blue line around a field or button when using the keyboard. */
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 [hidden] { display: none !important; }
 .icon { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
 /* The PNG icons are dark. On a dark background this turns them white. */
@@ -32,16 +37,16 @@ small { font-size: 14px; }
 
 /* ---------- 2 Top bar and menu ---------- */
 .topbar, .brand, .sidebar a { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.topbar { position: fixed; top: 0; left: 0; width: 240px; height: 64px; padding: 0 16px; gap: 0; background: var(--plum); z-index: 3; }
+.topbar { position: fixed; top: 0; left: 0; width: 240px; height: 64px; padding: 0 16px; gap: 0; background: var(--navy); z-index: 3; }
 .menu-button { width: 40px; height: 44px; padding: 0; background: none; border: 0; border-radius: 6px; cursor: pointer; }
 .menu-button:hover, .sidebar a:hover { background: var(--dark); }
 /* Puts the logo in line with the names in the menu below. */
 .brand { gap: 6px; margin-left: -8px; color: white; font-size: 20px; white-space: nowrap; font-weight: 600; line-height: 1.2; }
 .brand img { width: 46px; height: 46px; }
-.brand small { display: block; color: #dcc6d6; font-weight: 400; }
-.sidebar { position: fixed; inset: 64px auto 0 0; width: 240px; padding: 12px 14px; background: var(--plum); z-index: 2; }
-.sidebar a { height: 46px; margin-bottom: 4px; padding: 0 12px; color: #eadde6; border-radius: 6px; }
-.sidebar a[aria-current] { color: var(--dark); background: var(--gold); font-weight: 600; }
+.brand small { display: block; color: #c3d0e6; font-weight: 400; }
+.sidebar { position: fixed; inset: 64px auto 0 0; width: 240px; padding: 12px 14px; background: var(--navy); z-index: 2; }
+.sidebar a { height: 46px; margin-bottom: 4px; padding: 0 12px; color: #d5e0f0; border-radius: 6px; }
+.sidebar a[aria-current] { color: var(--navy); background: white; font-weight: 600; }
 /* When the menu is hidden, the logo and button stay in a bar at the top. */
 .menu-hidden { padding: 64px 0 0; }
 .menu-hidden .topbar { width: 100%; }
@@ -50,12 +55,12 @@ small { font-size: 14px; }
 /* ---------- 3 Buttons and forms ---------- */
 .button {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px;
-    color: white; background: var(--plum); border: 1px solid var(--plum); border-radius: 6px;
+    color: white; background: var(--navy); border: 1px solid var(--navy); border-radius: 6px;
     font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
 }
 .button:hover { background: var(--dark); }
-.button.plain { color: var(--plum); background: white; border-color: #bfb0ba; }
-.button.plain:hover, .icon-button:hover { background: #eee5eb; }
+.button.plain { color: var(--navy); background: white; border-color: #a9b6ca; }
+.button.plain:hover, .icon-button:hover { background: var(--light); }
 .button.warning { background: var(--red); border-color: var(--red); }
 .icon-button { width: 42px; height: 42px; background: none; border: 0; border-radius: 6px; cursor: pointer; }
 .buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
@@ -63,9 +68,9 @@ small { font-size: 14px; }
 label { display: block; font-weight: 600; }
 input, select, textarea {
     width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; color: inherit; background: white;
-    border: 1px solid #a898a3; border-radius: 6px; font: inherit; font-weight: 400;
+    border: 1px solid #8d9ab0; border-radius: 6px; font: inherit; font-weight: 400;
 }
-input[type="checkbox"] { width: 22px; min-height: 22px; accent-color: var(--plum); }
+input[type="checkbox"] { width: 22px; min-height: 22px; accent-color: var(--navy); }
 /* A field with a mistake, and the text under it */
 .wrong { border: 2px solid var(--red); }
 .error { display: block; color: var(--red); font-size: 15px; font-weight: 400; }
@@ -83,44 +88,35 @@ input[type="checkbox"] { width: 22px; min-height: 22px; accent-color: var(--plum
 /* Two parts next to each other */
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) 350px; align-items: start; gap: 32px; margin-bottom: 40px; }
 .columns.equal { grid-template-columns: 1fr 1fr; }
-/* The light box with a yellow line on top */
-.panel { padding: 24px; background: var(--tint); border-top: 6px solid var(--gold); }
+/* The light box with a blue line on top */
+.panel { padding: 24px; background: var(--light); border-top: 6px solid var(--navy); }
 .panel form, .done { display: grid; gap: 14px; margin-top: 14px; }
 /* A list with a line under each item */
 .list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .list small { flex: none; }
 .empty { padding: 24px 0; color: var(--grey); }
-/* The small status label. Each status has its own colour. */
-.status { padding: 2px 10px; border-radius: 4px; font-size: 14px; font-weight: 600; }
-.Open { color: #14532d; background: #d9f0df; }
-.Full { color: #7a1a3e; background: #fadbe6; }
-.Closed { color: #6b4300; background: #fde9bd; }
-.Past { color: #574b54; background: #ebe5e9; }
-/* One colour for each category, used in the labels and the calendar. */
-.Technology { --color: #0f6b75; }
-.Workshop { --color: #8a4b08; }
-.Business { --color: #2f4f9e; }
-.Culture { --color: #a02257; }
-.Sport { --color: #3b6b1f; }
-.category { color: var(--color); font-size: 15px; font-weight: 600; }
+/* The small status label: grey, but blue when students can register. */
+.status { padding: 2px 10px; color: var(--grey); border: 1px solid var(--line); border-radius: 4px; font-size: 14px; font-weight: 600; }
+.status.Open { color: white; background: var(--navy); border-color: var(--navy); }
+.category { color: var(--grey); font-size: 15px; font-weight: 600; }
 /* "6 of 8 seats taken" and its bar */
 .capacity { margin: 12px 0; font-size: 15px; }
-.bar { height: 8px; margin-top: 6px; background: #ebe2e8; border-radius: 4px; overflow: hidden; }
-.bar div { height: 100%; background: var(--rose); }
+.bar { height: 8px; margin-top: 6px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar div { height: 100%; background: var(--blue); }
 
 /* ---------- 5 Dashboard ---------- */
 /* The four numbers */
 .totals { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 28px; border-block: 1px solid var(--line); }
 .totals div { padding: 14px 0; color: var(--grey); }
-.totals b { display: block; color: #2a1d27; font-size: 30px; line-height: 1.2; }
+.totals b { display: block; color: #1b2433; font-size: 30px; line-height: 1.2; }
 /* Seven columns, one for each day of the week */
 .calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: solid var(--line); border-width: 1px 0 0 1px; }
 .week { padding-bottom: 4px; border: 0; color: var(--grey); font-size: 14px; }
 .day { min-height: 82px; padding: 5px; border: solid var(--line); border-width: 0 1px 1px 0; }
 .day span { padding: 2px 7px; border-radius: 12px; }
-.today span { background: var(--gold); font-weight: 700; }
+.today span { color: white; background: var(--navy); font-weight: 700; }
 .day a {
-    display: block; margin-top: 4px; padding: 2px 6px; color: white; background: var(--color); border-radius: 3px;
+    display: block; margin-top: 4px; padding: 2px 6px; color: var(--navy); background: #cfdef3; border-radius: 3px;
     font-size: 13px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .panel h3 { margin: 10px 0 6px; font-size: 24px; line-height: 1.2; }
@@ -133,7 +129,7 @@ input[type="checkbox"] { width: 22px; min-height: 22px; accent-color: var(--plum
 }
 .event-row p { color: var(--grey); font-size: 15px; }
 .date { text-align: center; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.date span { display: block; color: white; background: var(--rose); font-size: 14px; }
+.date span { display: block; color: white; background: var(--navy); font-size: 14px; }
 .date b { font-size: 24px; }
 .actions { white-space: nowrap; }
 /* The event details page */
@@ -144,14 +140,14 @@ input[type="checkbox"] { width: 22px; min-height: 22px; accent-color: var(--plum
 .names li { break-inside: avoid; }
 /* The round icon in popups and after registering */
 .done-mark, .popup-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; }
-.done-mark { background: var(--green); }
+.done-mark { background: var(--navy); }
 .done-mark .icon, .popup-icon .icon { width: 30px; height: 30px; }
 
 /* ---------- 7 Participants and settings ---------- */
 .table { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 11px 12px 11px 0; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-th { border-bottom: 2px solid var(--plum); overflow-wrap: normal; }
+th { border-bottom: 2px solid var(--navy); overflow-wrap: normal; }
 td small { display: block; }
 /* The attendance sheet is hidden. It shows only when printing. */
 #sheet { display: none; }
@@ -162,15 +158,15 @@ td small { display: block; }
 
 /* ---------- 8 Popups and messages ---------- */
 dialog { width: min(620px, 94%); max-height: 94dvh; margin: auto; padding: 24px; color: inherit; border: 0; border-radius: 8px; }
-dialog::backdrop { background: rgba(53, 17, 41, 0.6); }
+dialog::backdrop { background: rgba(13, 26, 51, 0.6); }
 .popup { width: min(430px, 94%); text-align: center; overflow-wrap: anywhere; }
-.popup-icon { margin: 0 auto 12px; background: #eee0ea; }
-.popup ul:not(:empty) { margin-top: 14px; padding: 10px 16px; text-align: left; background: var(--tint); }
+.popup-icon { margin: 0 auto 12px; background: var(--light); }
+.popup ul:not(:empty) { margin-top: 14px; padding: 10px 16px; text-align: left; background: var(--light); }
 .popup .buttons { justify-content: center; margin-top: 20px; }
-/* The green message at the bottom */
+/* The message at the bottom */
 .message {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 12px 18px;
-    color: white; background: var(--green); border-radius: 6px; z-index: 5;
+    color: white; background: var(--navy); border-radius: 6px; z-index: 5;
 }
 
 /* ---------- 9 Smaller screens ---------- */
@@ -187,7 +183,7 @@ dialog::backdrop { background: rgba(53, 17, 41, 0.6); }
     body { padding: 64px 0 0; }
     .topbar { width: 100%; }
     main { padding: 24px 16px; }
-    .sidebar { box-shadow: 0 0 0 100vmax rgba(53, 17, 41, 0.6); }
+    .sidebar { box-shadow: 0 0 0 100vmax rgba(13, 26, 51, 0.6); }
     body:not(.menu-hidden) main { pointer-events: none; }
     .totals { grid-template-columns: 1fr 1fr; }
     .fields { grid-template-columns: 1fr; }

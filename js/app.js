@@ -20,7 +20,7 @@ const MENU = [
     ["Settings", "settings", "pages/settings.html"]
 ];
 
-// Turn the list above into links. aria-current marks the page we are on (yellow).
+// Turn the list above into links. aria-current marks the page we are on (white).
 const menuLinks = MENU.map(([name, picture, file]) => `
     <a href="${ROOT + file}" ${name === document.body.dataset.page ? 'aria-current="page"' : ""}>${icon(picture)} ${name}</a>`).join("");
 
@@ -120,7 +120,7 @@ function escapeHtml(text) {
 
 /* ---------- 4. Messages and popups ---------- */
 
-// The green message at the bottom. It disappears after 4 seconds.
+// The message at the bottom. It disappears after 4 seconds.
 function showMessage(text) {
     document.querySelector(".message")?.remove(); // remove the old message, if there is one
     const message = document.createElement("p");
