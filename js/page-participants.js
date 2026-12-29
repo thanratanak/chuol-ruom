@@ -25,7 +25,7 @@ function drawParticipants() {
         // Attendance can be marked only when the day of the event has come.
         const attendance = event.eventDate > today()
             ? "<small>Not started</small>"
-            : `<input type="checkbox" aria-label="Attended" onchange="markAttended('${id}', this.checked)" ${item.attended ? "checked" : ""}>`;
+            : `<input type="checkbox" onchange="markAttended('${id}', this.checked)" ${item.attended ? "checked" : ""}>`;
         return `
         <tr>
             <td data-label="Student"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.studentId)}</small></td>

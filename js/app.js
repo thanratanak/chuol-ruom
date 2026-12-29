@@ -27,7 +27,7 @@ const menuLinks = MENU.map(link => `
 // Put the menu at the start of the page. We write it once here, not in all five HTML files.
 document.body.insertAdjacentHTML("afterbegin", `
     <header class="topbar">
-        <button class="menu-button" onclick="toggleMenu()" aria-label="Hide or show the menu">${icon("menu")}</button>
+        <button class="menu-button" onclick="toggleMenu()">${icon("menu")}</button>
         <a class="brand" href="${ROOT}index.html">
             <img src="${ROOT}assets/images/logo.png" alt="">
             <span>Chuol Ruom <small>Event registration</small></span>
