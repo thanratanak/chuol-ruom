@@ -12,22 +12,22 @@ const icon = name => `<img class="icon" src="${ROOT}assets/icons/${name}.png" al
 
 /* ---------- 1. Top bar and menu ---------- */
 
-// Each menu link: name, icon, file.
+// The four menu links.
 const MENU = [
-    ["Dashboard", "dashboard", "index.html"],
-    ["Events", "calendar", "pages/events.html"],
-    ["Participants", "people", "pages/participants.html"],
-    ["Settings", "settings", "pages/settings.html"]
+    { name: "Dashboard", picture: "dashboard", file: "index.html" },
+    { name: "Events", picture: "calendar", file: "pages/events.html" },
+    { name: "Participants", picture: "people", file: "pages/participants.html" },
+    { name: "Settings", picture: "settings", file: "pages/settings.html" }
 ];
 
 // Turn the list above into links. aria-current marks the page we are on (white).
-const menuLinks = MENU.map(([name, picture, file]) => `
-    <a href="${ROOT + file}" ${name === document.body.dataset.page ? 'aria-current="page"' : ""}>${icon(picture)} ${name}</a>`).join("");
+const menuLinks = MENU.map(link => `
+    <a href="${ROOT + link.file}" ${link.name === document.body.dataset.page ? 'aria-current="page"' : ""}>${icon(link.picture)} ${link.name}</a>`).join("");
 
 // Put the menu at the start of the page. We write it once here, not in all five HTML files.
 document.body.insertAdjacentHTML("afterbegin", `
     <header class="topbar">
-        <button class="menu-button" id="menuButton" aria-label="Hide or show the menu">${icon("menu")}</button>
+        <button class="menu-button" onclick="toggleMenu()" aria-label="Hide or show the menu">${icon("menu")}</button>
         <a class="brand" href="${ROOT}index.html">
             <img src="${ROOT}assets/images/logo.png" alt="">
             <span>Chuol Ruom <small>Event registration</small></span>
@@ -35,29 +35,24 @@ document.body.insertAdjacentHTML("afterbegin", `
     </header>
     <nav class="sidebar">${menuLinks}</nav>`);
 
-// phone.matches is true when the screen is 680px or smaller.
-const phone = window.matchMedia("(max-width: 680px)");
+// true when the screen is as small as a phone.
+const isPhone = () => window.innerWidth <= 680;
 
 // The CSS class "menu-hidden" hides the menu.
-const hideMenu = isHidden => document.body.classList.toggle("menu-hidden", isHidden);
-
 // On a phone the menu starts hidden. On a laptop we remember the last choice.
-function startMenu() {
-    hideMenu(phone.matches || sessionStorage.getItem("menu") === "hidden");
+if (isPhone() || sessionStorage.getItem("menu") === "hidden") {
+    document.body.classList.add("menu-hidden");
 }
 
-startMenu();
-phone.addEventListener("change", startMenu); // when the window becomes small or big
+// The menu button: hide the menu if it is open, show it if it is hidden.
+function toggleMenu() {
+    const isHidden = document.body.classList.toggle("menu-hidden");
+    if (!isPhone()) sessionStorage.setItem("menu", isHidden ? "hidden" : "open");
+}
 
+// On a phone, a touch outside the menu closes it.
 document.addEventListener("click", function (click) {
-    if (click.target.closest("#menuButton")) {
-        // The menu button: hide the menu if it is open, show it if it is hidden.
-        const isHidden = document.body.classList.toggle("menu-hidden");
-        if (!phone.matches) sessionStorage.setItem("menu", isHidden ? "hidden" : "open");
-    } else if (phone.matches && !click.target.closest(".sidebar")) {
-        // On a phone, a touch outside the menu closes it.
-        hideMenu(true);
-    }
+    if (isPhone() && !click.target.closest(".topbar, .sidebar")) document.body.classList.add("menu-hidden");
 });
 
 
@@ -95,15 +90,6 @@ function formatTime(time) {
     return toDate(today(), time).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 }
 
-// Gives "today", "in 5 days" or "3 days ago".
-function relativeDay(date) {
-    const oneDay = 24 * 60 * 60 * 1000; // one day in milliseconds
-    const days = Math.round((toDate(date) - toDate(today())) / oneDay);
-    if (days === 0) return "today";
-    if (days > 0) return `in ${plural(days, "day")}`;
-    return `${plural(-days, "day")} ago`;
-}
-
 
 /* ---------- 3. Text ---------- */
 
@@ -122,7 +108,9 @@ function escapeHtml(text) {
 
 // The message at the bottom. It disappears after 4 seconds.
 function showMessage(text) {
-    document.querySelector(".message")?.remove(); // remove the old message, if there is one
+    const oldMessage = document.querySelector(".message");
+    if (oldMessage) oldMessage.remove();
+
     const message = document.createElement("p");
     message.className = "message";
     message.role = "status"; // screen readers read it aloud

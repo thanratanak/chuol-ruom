@@ -73,8 +73,8 @@ chuol-ruom/
 | Operators | `data.js` | `seatsLeft`, `getStatus()` |
 | Functions | `app.js` | `addDays()`, `showMessage()` |
 | Objects | `data.js` | `createRegistration()` |
-| Date and time | `app.js` | `toDate`, `relativeDay()` |
-| Regular expressions | `validation.js` | `EMAIL`, `PHONE`, `STUDENT_ID`, `NAME` |
+| Date and time | `app.js` | `toDate`, `formatDate()` |
+| Regular expressions | `validation.js` | `EMAIL`, `PHONE`, `STUDENT_ID` |
 | Exception handling | `data.js` | `saveData()`, `loadData()` |
 | Arrays, `push()` | `data.js` | `createEvent()` |
 | `find()` | `data.js`, `validation.js` | `findEvent`, `checkStudent()` |

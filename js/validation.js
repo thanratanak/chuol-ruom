@@ -3,17 +3,14 @@
 /* ---------- 1. Regular expressions ----------
    ^ is the start of the text and $ is the end. */
 
-// some text @ some text . at least 2 letters
-const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+// text @ text . text (\S is any character that is not a space)
+const EMAIL = /^\S+@\S+\.\S+$/;
 
-// starts with 0, then a digit 1-9, then 7 or 8 more digits: 012345678
-const PHONE = /^0[1-9]\d{7,8}$/;
+// starts with 0, then 8 or 9 more digits (\d is one digit): 012345678
+const PHONE = /^0\d{8,9}$/;
 
 // 3 to 15 capital letters, digits or "-": ST-24001
 const STUDENT_ID = /^[A-Z0-9-]{3,15}$/;
-
-// 2 to 60 characters, but no digits or symbols. Khmer names work too.
-const NAME = /^[^0-9<>@#$%&*=+]{2,60}$/;
 
 
 /* ---------- 2. Rules ----------
@@ -24,7 +21,7 @@ const NAME = /^[^0-9<>@#$%&*=+]{2,60}$/;
 function checkEvent(data, oldEvent) {
     const errors = {};
     const registered = oldEvent ? studentsOf(oldEvent.eventId).length : 0;
-    const dateChanged = data.eventDate !== oldEvent?.eventDate;
+    const dateChanged = !oldEvent || data.eventDate !== oldEvent.eventDate;
 
     if (data.title.length < 3) errors.title = "Enter a title with at least 3 characters.";
     if (!data.category) errors.category = "Choose a category.";
@@ -50,7 +47,7 @@ function checkStudent(data, eventId, oldId) {
 
     // test() returns true when the text matches the regular expression.
     if (!STUDENT_ID.test(data.studentId)) errors.studentId = "Enter a student ID like ST-24001.";
-    if (!NAME.test(data.name)) errors.name = "Enter the full name without numbers or symbols.";
+    if (data.name.length < 2) errors.name = "Enter the full name.";
     if (!EMAIL.test(data.email)) errors.email = "Enter an email like name@example.com.";
     if (!PHONE.test(data.phone)) errors.phone = "Enter a phone number like 012 345 678.";
 
@@ -67,13 +64,13 @@ function checkStudent(data, eventId, oldId) {
 // Reads a form into an object: { title: "...", venue: "..." }
 function readForm(form) {
     const data = {};
-    for (const [name, value] of new FormData(form)) data[name] = value.trim(); // trim removes spaces at the ends
+    new FormData(form).forEach((value, name) => data[name] = value.trim()); // trim removes spaces at the ends
 
     // Clean some values, so the same thing is always saved the same way.
     if (data.capacity !== undefined) data.capacity = Number(data.capacity);
     if (data.studentId) data.studentId = data.studentId.toUpperCase();
     if (data.email) data.email = data.email.toLowerCase();
-    if (data.phone) data.phone = data.phone.replace(/[\s-]/g, "").replace("+855", "0"); // +855 12 345 678 -> 012345678
+    if (data.phone) data.phone = data.phone.replaceAll(" ", "").replaceAll("-", "").replace("+855", "0"); // +855 12 345 678 -> 012345678
     return data;
 }
 

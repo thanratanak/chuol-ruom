@@ -10,7 +10,7 @@ function drawEvent() {
     byId("eventInfo").innerHTML = `
         <p>${eventLabels(event)}</p>
         <h1>${escapeHtml(event.title)}</h1>
-        <p>${icon("calendar")} ${formatDate(event.eventDate)} <small>${relativeDay(event.eventDate)}</small></p>
+        <p>${icon("calendar")} ${formatDate(event.eventDate)}</p>
         <p>${icon("clock")} ${formatTime(event.eventTime)}</p>
         <p>${icon("place")} ${escapeHtml(event.venue)}</p>
         <p class="description">${escapeHtml(event.description)}</p>
@@ -18,7 +18,7 @@ function drawEvent() {
 
     // One message for each status.
     const messages = {
-        Open: `${plural(seatsLeft(event), "seat")} left. Registration closes ${relativeDay(event.deadline)}.`,
+        Open: `${plural(seatsLeft(event), "seat")} left. Register by ${formatDate(event.deadline)}.`,
         Full: "Every seat is taken.",
         Closed: `Registration closed on ${formatDate(event.deadline)}.`,
         Past: "This event has already started."
@@ -29,20 +29,6 @@ function drawEvent() {
     byId("names").innerHTML = studentsOf(id).map(item => `
         <li>${escapeHtml(item.name)} <small>${escapeHtml(item.studentId)}</small></li>`).join("")
         || `<li class="empty">No one has registered yet.</li>`;
-}
-
-// After registering: shows the result in the place of the form.
-function showDone(name) {
-    byId("registerArea").hidden = true;
-    byId("done").hidden = false;
-    byId("done").innerHTML = `
-        <div class="done-mark">${icon("check")}</div>
-        <h2>${escapeHtml(name)} is registered</h2>
-        <p>${escapeHtml(event.title)}</p>
-        <p>${formatDate(event.eventDate)} at ${formatTime(event.eventTime)}</p>
-        ${getStatus(event) === "Open" ? `<button class="button" onclick="location.reload()">Register another student</button>` : ""}
-        <a class="button plain" href="participants.html?event=${id}">View participants</a>`;
-    byId("done").scrollIntoView({ block: "center" });
 }
 
 // When the user presses "Register student".
@@ -57,8 +43,9 @@ form.addEventListener("submit", function (submit) {
     // This runs only after the user presses "Yes, register".
     function register() {
         if (!createRegistration(id, data)) return;
+        form.reset(); // empty the form for the next student
         drawEvent();
-        showDone(data.name);
+        showMessage(`${data.name} is registered.`);
     }
     const details = [`Student ID: ${data.studentId}`, `Name: ${data.name}`, `Email: ${data.email}`, `Phone: ${data.phone}`];
     askToConfirm("Register this student?", "Check the details first.", "Yes, register", register, details, "question");

@@ -32,11 +32,8 @@ function loadData() {
         registrations = JSON.parse(localStorage.getItem("chuol_registrations"));
         organiser = JSON.parse(localStorage.getItem("chuol_organiser")) || organiser;
 
-        if (!events || !registrations) return loadSampleData();
-
-        // Read every record once. If one is broken, this makes an error and we go to catch.
-        events.forEach(event => formatDate(event.eventDate) + event.title.trim());
-        registrations.forEach(item => item.name.trim() + findEvent(item.eventId).title);
+        // Nothing saved yet: this is the first visit.
+        if (!Array.isArray(events) || !Array.isArray(registrations)) loadSampleData();
     } catch (error) { // the saved text is damaged
         console.warn("Saved data could not be read", error);
         loadSampleData();
@@ -46,6 +43,7 @@ function loadData() {
 
 
 /* ---------- 2. Sample data ----------
+   Only for the demo. You do not need to remember this part.
    The days are counted from today: -24 is 24 days ago, 3 is in 3 days.
    So there are always past and upcoming events. */
 
@@ -135,9 +133,10 @@ function nextId(letters, list, field) {
 /* ---------- 4. Create, update, delete ----------
    Each function changes the list, then saves it. */
 
-// { ...data } copies all fields of the form into the new record.
+// data is the object from the form. We add an id, then put it in the list.
 function createEvent(data) {
-    events.push({ eventId: nextId("EV", events, "eventId"), ...data });
+    data.eventId = nextId("EV", events, "eventId");
+    events.push(data);
     return saveData();
 }
 
@@ -155,10 +154,11 @@ function deleteEvent(id) {
 }
 
 function createRegistration(eventId, data) {
-    registrations.push({
-        registrationId: nextId("RG", registrations, "registrationId"),
-        eventId, ...data, registeredAt: today(), attended: false
-    });
+    data.registrationId = nextId("RG", registrations, "registrationId");
+    data.eventId = eventId;
+    data.registeredAt = today();
+    data.attended = false;
+    registrations.push(data);
     return saveData();
 }
 

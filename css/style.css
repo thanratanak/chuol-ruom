@@ -31,7 +31,7 @@ small { font-size: 14px; }
 [hidden] { display: none !important; }
 .icon { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
 /* The PNG icons are dark. On a dark background this turns them white. */
-.menu-button .icon, .sidebar a:not([aria-current]) .icon, .button:not(.plain) .icon, .message .icon, .done-mark .icon {
+.menu-button .icon, .sidebar a:not([aria-current]) .icon, .button:not(.plain) .icon, .message .icon {
     filter: brightness(0) invert(1);
 }
 
@@ -90,7 +90,7 @@ input[type="checkbox"] { width: 22px; min-height: 22px; accent-color: var(--navy
 .columns.equal { grid-template-columns: 1fr 1fr; }
 /* The light box with a blue line on top */
 .panel { padding: 24px; background: var(--light); border-top: 6px solid var(--navy); }
-.panel form, .done { display: grid; gap: 14px; margin-top: 14px; }
+.panel form { display: grid; gap: 14px; margin-top: 14px; }
 /* A list with a line under each item */
 .list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .list small { flex: none; }
@@ -139,9 +139,8 @@ input[type="checkbox"] { width: 22px; min-height: 22px; accent-color: var(--navy
 .names { columns: 3; column-gap: 32px; }
 .names li { break-inside: avoid; }
 /* The round icon in popups and after registering */
-.done-mark, .popup-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; }
-.done-mark { background: var(--navy); }
-.done-mark .icon, .popup-icon .icon { width: 30px; height: 30px; }
+.popup-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; }
+.popup-icon .icon { width: 30px; height: 30px; }
 
 /* ---------- 7 Participants and settings ---------- */
 .table { overflow-x: auto; }

@@ -16,12 +16,11 @@ function drawTotals() {
         .filter(event => getStatus(event) === "Open")
         .reduce((total, event) => total + seatsLeft(event), 0);
 
-    byId("totals").innerHTML = [
-        ["Total events", events.length],
-        ["Upcoming events", upcoming.length],
-        ["Total registrations", registrations.length],
-        ["Available seats", openSeats]
-    ].map(([label, number]) => `<div><b>${number}</b> ${label}</div>`).join("");
+    byId("totals").innerHTML = `
+        <div><b>${events.length}</b> Total events</div>
+        <div><b>${upcoming.length}</b> Upcoming events</div>
+        <div><b>${registrations.length}</b> Total registrations</div>
+        <div><b>${openSeats}</b> Available seats</div>`;
 }
 
 // The calendar. Each day is one box.
@@ -58,7 +57,7 @@ function drawNextEvents() {
 
     byId("nextEvent").innerHTML = `
         <h3>${linkTo(next)}</h3>
-        <p>${formatDate(next.eventDate)} at ${formatTime(next.eventTime)}, ${relativeDay(next.eventDate)}</p>
+        <p>${formatDate(next.eventDate)} at ${formatTime(next.eventTime)}</p>
         <p>${escapeHtml(next.venue)}</p>
         ${capacityBar(next)}
         <ul class="list">${upcoming.slice(1, 4).map(event => `
@@ -71,7 +70,7 @@ function drawLatest() {
     const latest = [...registrations].sort((a, b) => b.registeredAt.localeCompare(a.registeredAt)).slice(0, 5);
 
     byId("latest").innerHTML = latest.map(item => `
-        <li><b>${escapeHtml(item.name)}</b> <span>${escapeHtml(findEvent(item.eventId).title)}</span> <small>${relativeDay(item.registeredAt)}</small></li>`).join("")
+        <li><b>${escapeHtml(item.name)}</b> <span>${escapeHtml(findEvent(item.eventId).title)}</span> <small>${formatDate(item.registeredAt)}</small></li>`).join("")
         || `<li class="empty">No one has registered yet.</li>`;
 }
 
